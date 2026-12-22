@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css"
+    />
+    <link rel="stylesheet" href="main.css" />
+    <title>TimeTimeTime</title>
+  </head>
+  <body id="allTime">
+    <div class="app-shell">
+      <div id="clockList" class="clock glow"></div>
+
+      <section class="crud-panel">
+        <h2 id="formTitle" class="flow-text">Add Location</h2>
+        <form id="locationForm">
+          <input type="hidden" id="editingId" />
+
+          <div class="input-field">
+            <input id="locationLabel" type="text" required />
+            <label for="locationLabel"
+              >Display Name (e.g., Boulder, Tokyo)</label
+            >
+          </div>
+
+          <div class="input-field">
+            <input
+              id="tzSearch"
+              type="text"
+              placeholder="Filter time zones (e.g., America/, Europe/London, Asia/)"
+            />
+            <label for="tzSearch" class="active">Lookup Time Zone</label>
+          </div>
+
+          <div class="input-field">
+            <select
+              id="timeZoneSelect"
+              class="browser-default"
+              required
+            ></select>
+          </div>
+
+          <button
+            type="submit"
+            id="saveBtn"
+            class="btn waves-effect waves-light"
+          >
+            Save Location
+          </button>
+          <button
+            type="button"
+            id="cancelEditBtn"
+            class="btn-flat white-text hide"
+          >
+            Cancel
+          </button>
+        </form>
+      </section>
+
+      <div class="datepicker">
+        <input
+          type="text"
+          id="calendarInput"
+          class="datepicker-input"
+          placeholder="Pick a date"
+        />
+      </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

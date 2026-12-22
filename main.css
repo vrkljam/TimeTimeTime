@@ -1,0 +1,152 @@
+body {
+  background-color: rgb(149, 0, 255);
+  color: #fff;
+  min-height: 100vh;
+}
+
+.app-shell {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 2rem 1rem 4rem;
+}
+
+.clock,
+.datepicker {
+  max-width: 80rem;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.glow {
+  --glow-a: #4d6bff;
+  --glow-b: #77ff4d;
+  font-size: 4rem;
+  color: #fff;
+  text-align: center;
+  animation: glow 5s ease-in-out infinite alternate;
+}
+
+.clock-line.period-morning {
+  --glow-a: #ffbe3b;
+  --glow-b: #5ce1e6;
+}
+
+.clock-line.period-afternoon {
+  --glow-a: #00e5ff;
+  --glow-b: #77ff4d;
+}
+
+.clock-line.period-evening {
+  --glow-a: #ff5e3a;
+  --glow-b: #ff2a85;
+}
+
+.clock-line.period-night {
+  --glow-a: #4d6bff;
+  --glow-b: #b84dff;
+}
+
+@keyframes glow {
+  from {
+    text-shadow:
+      10px 0 10px #fff,
+      0 0 20px #fff,
+      0 0 30px var(--glow-a),
+      0 0 40px var(--glow-a),
+      0 0 50px var(--glow-a),
+      0 0 60px var(--glow-a),
+      0 0 70px var(--glow-a);
+  }
+  to {
+    text-shadow:
+      0 0 20px #fff,
+      0 0 30px var(--glow-b),
+      0 0 40px var(--glow-b),
+      0 0 50px var(--glow-b),
+      0 0 60px var(--glow-b),
+      0 0 70px var(--glow-b),
+      0 0 80px var(--glow-b);
+  }
+}
+
+@media all and (max-width: 900px) {
+  .glow {
+    font-size: 2rem;
+    color: #fff;
+    text-align: center;
+    animation: none;
+    text-shadow:
+      0 0 18px var(--glow-a),
+      0 0 32px var(--glow-b);
+  }
+}
+
+.datepicker {
+  font-size: larger;
+}
+
+.clock-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.clock-actions {
+  display: inline-flex;
+  gap: 0.5rem;
+  font-size: 1rem;
+  text-shadow: none;
+}
+
+.crud-panel {
+  max-width: 46rem;
+  margin: 2rem auto;
+  background: rgba(18, 6, 36, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 10px;
+  padding: 1.5rem;
+  backdrop-filter: blur(6px);
+}
+
+.crud-panel input,
+.crud-panel select {
+  color: #fff !important;
+}
+
+.crud-panel label {
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+
+.crud-panel select option {
+  background-color: #1b0a33;
+  color: #fff;
+}
+
+.datepicker input.datepicker-input {
+  color: #fff;
+  text-align: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.6);
+  max-width: 20rem;
+}
+
+.datepicker-modal {
+  color: #222;
+}
+
+.datepicker-modal .datepicker-table td,
+.datepicker-modal .datepicker-table td button,
+.datepicker-modal .datepicker-day-button {
+  color: #222 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.datepicker-modal .is-today .datepicker-day-button {
+  color: #fff !important;
+}
